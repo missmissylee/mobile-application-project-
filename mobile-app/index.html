@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sample Mobile Web App</title>
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="/mobile-app/manifest.webmanifest" />
+  <link rel="icon" href="/mobile-app/assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="/mobile-app/assets/icon-192.png" />
+  <link rel="stylesheet" href="/mobile-app/styles.css" />
+</head>
+<body>
+  <header class="app-bar">
+    <h1>My Mobile App</h1>
+    <button id="signOutBtn" class="btn btn-text" hidden>Sign out</button>
+  </header>
+
+  <main class="container">
+    <!-- Auth Views -->
+    <section id="authView" class="card">
+      <h2>Sign in / Sign up</h2>
+      <form id="authForm">
+        <input id="email" type="email" placeholder="Email" required />
+        <input id="password" type="password" placeholder="Password" minlength="6" required />
+        <button class="btn" type="submit">Continue</button>
+      </form>
+      <button id="googleBtn" class="btn btn-google">Continue with Google</button>
+    </section>
+
+    <!-- App Views -->
+    <section id="appView" class="card" hidden>
+      <h2>Items</h2>
+      <form id="itemForm" class="row">
+        <input id="itemTitle" placeholder="Title" required />
+        <input id="itemNote" placeholder="Note" />
+        <button class="btn" type="submit">Add</button>
+      </form>
+
+      <ul id="itemList" class="list"></ul>
+
+      <h2>Third-party API: Public Cat Fact</h2>
+      <div class="row">
+        <button id="factBtn" class="btn">Get Cat Fact</button>
+        <span id="factText" class="muted"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">PWA + Firebase demo</footer>
+
+  <script type="module" src="/mobile-app/app.js"></script>
+</body>
+</html>
